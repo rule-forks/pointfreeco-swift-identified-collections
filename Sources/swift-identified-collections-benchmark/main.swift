@@ -24,7 +24,7 @@ if #available(iOS 13, macOS 10.15, tvOS 13, watchOS 6, *) {
     input: [Int].self
   ) { input in
     input.withUnsafeBufferPointer { buffer in
-      blackHole(IdentifiedArray(uniqueElements: buffer))
+            unsafe blackHole(IdentifiedArray(uniqueElements: buffer))
     }
   }
 
