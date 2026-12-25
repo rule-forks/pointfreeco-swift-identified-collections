@@ -1,57 +1,49 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.4
 
 import PackageDescription
 
 let package = Package(
-  name: "swift-identified-collections",
-  products: [
-    .library(
-      name: "IdentifiedCollections",
-      targets: ["IdentifiedCollections"]
-    )
-  ],
-  dependencies: [
-    .package(url: "https://github.com/apple/swift-collections", from: "1.0.2"),
-    .package(url: "https://github.com/apple/swift-collections-benchmark", from: "0.0.2"),
-  ],
-  targets: [
-    .target(
-      name: "IdentifiedCollections",
-      dependencies: [
-        .product(name: "OrderedCollections", package: "swift-collections")
-      ]
-    ),
-    .testTarget(
-      name: "IdentifiedCollectionsTests",
-      dependencies: ["IdentifiedCollections"]
-    ),
-    .executableTarget(
-      name: "swift-identified-collections-benchmark",
-      dependencies: [
-        "IdentifiedCollections",
-        .product(name: "CollectionsBenchmark", package: "swift-collections-benchmark"),
-      ]
-    ),
-  ],
-  swiftLanguageModes: [.v6]
+    name: "pointfreeco-swift-identified-collections",
+    platforms: [
+        .macOS(.v27),
+        .iOS(.v27),
+        .tvOS(.v27),
+        .watchOS(.v27),
+        .visionOS(.v27),
+    ],
+    products: [
+        .library(name: "IdentifiedCollections", targets: ["IdentifiedCollections"])
+    ],
+    dependencies: [
+        .package(url: "https://github.com/rule-forks/apple-swift-collections", branch: "main")
+    ],
+    targets: [
+        .target(
+            name: "IdentifiedCollections",
+            dependencies: [
+                .product(name: "OrderedCollections", package: "apple-swift-collections")
+            ]
+        ),
+        .testTarget(
+            name: "IdentifiedCollectionsTests",
+            dependencies: [
+                .target(name: "IdentifiedCollections")
+            ]
+        ),
+    ],
+    swiftLanguageModes: [.v6]
 )
 
-#if !os(Windows)
-  // DocC needs to be ported to Windows
-  // https://github.com/thebrowsercompany/swift-build/issues/39
-  package.dependencies.append(
-    .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.0.0")
-  )
-#endif
-
-for target in package.targets {
-  target.swiftSettings = target.swiftSettings ?? []
-  target.swiftSettings?.append(contentsOf: [
-    .enableUpcomingFeature("ExistentialAny"),
-    .enableUpcomingFeature("ImmutableWeakCaptures"),
-    .enableUpcomingFeature("InferIsolatedConformances"),
-    .enableUpcomingFeature("InternalImportsByDefault"),
-    .enableUpcomingFeature("MemberImportVisibility"),
-    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
-  ])
+for target in package.targets where ![.system, .binary, .plugin, .macro, .test].contains(target.type) {
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
 }

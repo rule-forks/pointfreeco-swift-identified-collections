@@ -1,4 +1,3 @@
-import OrderedCollections
 import XCTest
 
 @testable import IdentifiedCollections
@@ -94,7 +93,7 @@ final class IdentifiedArrayTests: XCTestCase {
     XCTAssertThrowsError(
       try JSONDecoder().decode(IdentifiedArrayOf<Int>.self, from: Data("[1,1,1]".utf8))
     ) { error in
-      guard case DecodingError.dataCorrupted(let ctx) = error
+      guard case let DecodingError.dataCorrupted(ctx) = error
       else { return XCTFail() }
       XCTAssertEqual(ctx.debugDescription, "Duplicate element at offset 1")
     }
@@ -198,10 +197,7 @@ final class IdentifiedArrayTests: XCTestCase {
           uniqueElements: [
             Model(id: 1, data: "AAAA"),
             Model(id: 2, data: "B"),
-          ],
-          id: \.id
-        )
-      )
+          ], id: \.id))
     }
   }
 
