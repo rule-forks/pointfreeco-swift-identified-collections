@@ -38,6 +38,8 @@ swift package config set-mirror --original https://github.com/pointfreeco/swift-
 swift package config set-mirror --original https://github.com/apple/swift-collections --mirror https://github.com/rule-forks/apple-swift-collections
 ```
 
+On Apple platforms a mirror helps only where the package that takes the original declares version 27 too: SwiftPM refuses a package that depends on one with a higher minimum version than its own. Most libraries declare a lower one, and such a library needs a fork of its own before it can stand beside this one there. Linux has no such limit.
+
 Name the branch `main`: there are no version tags until rule.codes' packages have theirs. It builds with Swift 6.4.
 
 The original's benchmark program is not here.
