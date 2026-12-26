@@ -10,7 +10,7 @@ Code that is written against Point-Free's library builds against this one when i
 
 | Point-Free's name | What gives it here |
 |---|---|
-| The storage of `IdentifiedArray`, and its `ids` | `OrderedDictionary` and `OrderedSet` of the fork [apple-swift-collections](https://github.com/rule-forks/apple-swift-collections), which stand on rule.codes' [set](https://github.com/rule-codes/set) and [hash-table](https://github.com/rule-codes/hash-table). `ids` is that fork's `OrderedSet`, so it is the type that your other code has |
+| The storage of `IdentifiedArray`, and its `ids` | `OrderedDictionary` and `OrderedSet` of the fork [swift-collections](https://github.com/rule-forks/swift-collections), which stand on rule.codes' [set](https://github.com/rule-codes/set) and [hash-table](https://github.com/rule-codes/hash-table). `ids` is that fork's `OrderedSet`, so it is the type that your other code has |
 | `IdentifiedArray`, `IdentifiedArrayOf` and their conformances | Point-Free's code: a wrapper that reads each element's key from the element |
 | `move(fromOffsets:toOffset:)` and `remove(atOffsets:)` | Apple's code of the SE-0270 preview package, as in the original |
 | `Identified`, `_IdentifiedCollection` and `_MutableIdentifiedCollection` | Point-Free's code: they are names of its own |
@@ -35,7 +35,7 @@ SwiftPM names a package by the last part of its URL, so the `package:` name chan
 
 ```sh
 swift package config set-mirror --original https://github.com/pointfreeco/swift-identified-collections --mirror https://github.com/rule-forks/pointfreeco-swift-identified-collections
-swift package config set-mirror --original https://github.com/apple/swift-collections --mirror https://github.com/rule-forks/apple-swift-collections
+swift package config set-mirror --original https://github.com/apple/swift-collections --mirror https://github.com/rule-forks/swift-collections
 ```
 
 On Apple platforms a mirror helps only where the package that takes the original declares version 27 too: SwiftPM refuses a package that depends on one with a higher minimum version than its own. Most libraries declare a lower one, and such a library needs a fork of its own before it can stand beside this one there. Linux has no such limit.

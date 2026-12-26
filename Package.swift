@@ -15,13 +15,13 @@ let package = Package(
         .library(name: "IdentifiedCollections", targets: ["IdentifiedCollections"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-forks/apple-swift-collections", branch: "main")
+        .package(url: "https://github.com/rule-forks/swift-collections", branch: "main")
     ],
     targets: [
         .target(
             name: "IdentifiedCollections",
             dependencies: [
-                .product(name: "OrderedCollections", package: "apple-swift-collections")
+                .product(name: "OrderedCollections", package: "swift-collections")
             ]
         ),
         .testTarget(
